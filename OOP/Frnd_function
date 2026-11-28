@@ -1,0 +1,73 @@
+
+#include <iostream>
+using namespace std;
+
+class employee;
+
+class Printer{
+    public:
+        void printEmp(const employee &e);  //declaration
+};
+
+class employee{
+    private:
+        int id;
+        string name;
+
+    friend void Printer::printEmp(const employee &e);
+    //The printEmp function is declared as a friend of the Employee class.
+    //Being a friend, it can access private members (id and name) of Employee.
+
+    public:
+    employee(int i,string n):id(i),name(n){};    
+    
+};
+
+void Printer::printEmp(const employee &e){
+        cout<<e.id<<" "<<e.name<<endl;
+    };
+int main() {
+    // Write C++ code here
+    Printer p;
+    employee E(154,"Renuka");
+   p.printEmp(E);  //The function prints the private data of an Employee object when invoked.
+
+    return 0;
+}
+
+===========  154 Renuka
+
+==================
+#include <iostream>
+using namespace std;
+
+class Printer;
+
+class Employee{
+    public:
+        int id;
+        string name;
+    //granting frndship to printer class
+
+    friend class Printer;
+    //The Printer class is declared as a friend of the Employee class.
+public:
+    Employee(int i,string n):id(i),name(n){};   
+    
+};
+
+class Printer{
+    public:
+    void printEmp(const Employee &e)
+    {
+        cout<<" "<<e.id<<" "<<e.name<<endl;
+    }
+    //All member functions of Printer have access to private members of Employee.
+};
+int main() {
+    // Write C++ code here
+    Printer p;
+    Employee e(866,"renuka");
+    p.printEmp(e);
+    
+}
