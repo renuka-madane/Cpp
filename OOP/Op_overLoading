@@ -1,0 +1,43 @@
+
+
+#include <iostream>
+using namespace std;
+
+class Complex{
+    private:
+        int r,i; 
+
+    public:
+        Complex(int r=0,int i=0){ //The Complex class contains two private members: r (real part) and i (imaginary part).
+//The constructor initializes the real and imaginary parts. Default arguments are used to allow initialization with no arguments.
+            this->i=i;
+            this->r=r;
+        }
+
+    Complex operator+(const Complex &c)  //The operator+ function is defined as a member function of the Complex class.
+//It takes a const reference to another Complex object as a parameter.
+    {
+        Complex ans;
+//a new Complex object (ans) is created. Its real and imaginary parts are calculated by
+adding the corresponding parts of the current object (this->r, this->i) and the passed object (c.r, c.i).
+
+        ans.r=this->r+c.r;
+        ans.i=this->i+c.i;
+        return ans;        //The result is returned as a Complex object.
+    }
+
+    //print function to display complex no.
+
+    void print(){
+        cout<<this->r<<"+"<<this->i<<"i"<<endl;  //A print function is defined to display the complex number in the format real + imaginary i.
+    }
+};
+int main() {
+    // Write C++ code here
+    Complex c1(5,7),c2(8,45); //two Complex objects, c1 and c2, are created and initialized.
+
+    Complex sum=(c1+c2); //The + operator is used to add c1 and c2, which internally calls the operator+ function.
+    sum.print();    // result (sum) is printed using the print function.
+    
+    return 0;
+}
