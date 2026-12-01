@@ -1,0 +1,119 @@
+#include <iostream>
+using namespace std;
+
+template <typename T>
+
+T MaxNum(T num1,T num2)
+{
+    return (num1>num2)?num1:num2;
+    
+};
+
+int main() {
+    // Write C++ code here
+
+    cout<<MaxNum<int>(55,88)<<endl;
+
+     cout<<MaxNum<char>(55,88)<<endl;
+    return 0;
+}
+
+================FUNCTION TEMPLATES
+#include <iostream>
+using namespace std;
+
+template <typename R,int limit>
+
+R arrMax(R *arr,R n) //the arrMax function template provides a generic way to find the maximum element in an array. 
+{
+    R res=arr[0];
+    if(n>limit)
+    {
+        cout<<"INVALID RANGE..."<<endl;
+        return 0;
+    }
+
+    for(int i=1;i<n;i++)
+    {
+        if(arr[i]>res)
+        {
+            res=arr[i];
+        }
+    }
+    return res;
+};
+
+int main() {
+    // Write C++ code here
+    int arr1[]={10,20,30,40,50,6};
+    int sz=size(arr1);
+    cout<<arrMax<int,1>(arr1,sz)<<endl;
+    float arr2[]={11.2,55.3,44.4,88.6};
+     cout<<arrMax<float,5>(arr2,4)<<endl;
+    return 0;
+}
+INVALID RANGE...
+0
+88.6
+==============
+#include <iostream>
+using namespace std;
+
+template <typename T>
+
+struct Pair{
+    T x,y;
+    Pair(T i,T j){
+        x=i;
+        y=j;
+    }
+    T getFirst(){
+        return x;
+    }
+
+    T getSecond(){
+        return y;
+    }
+};
+
+int main() {
+    // Write C++ code here
+    Pair<int> p1(55,66),p2(88,99);  //onstructor Pair is used to initialize these values when you create a Pair Object.
+    cout<<p1.getFirst()<<p1.getSecond()<<endl;
+//The functions getFirst() and getSecond() are provided to retrieve the values of x and y respectively.
+     cout<<p2.getFirst()<<p2.getSecond()<<endl;
+    return 0;
+}
+
+================
+#include <iostream>
+using namespace std;
+
+template <typename T>
+
+struct Pair{
+    T x,y;
+    Pair(T i,T j){
+        x=i;
+        y=j;
+    }
+    T getFirst();
+
+    T getSecond(){
+        return y;
+    }
+};
+template <typename T>
+//The function definition of class templates can also be written outside the class.
+You must specify the class name along with the template type.
+//define the getFirst function outside the Pair class (which is templated with type T).
+T Pair<T>::getFirst(){
+    return x;
+}
+int main() {
+    // Write C++ code here
+    Pair<int> p1(55,66),p2(88,99);
+    cout<<p1.getFirst()<<p1.getSecond()<<endl;
+     cout<<p2.getFirst()<<p2.getSecond()<<endl;
+    return 0;
+}
