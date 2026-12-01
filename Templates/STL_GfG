@@ -1,0 +1,133 @@
+provides pre-implemented data structures and algorithms to solve complex problems efficiently.
+When we solve coding problems or interviews, manually implementing basic data structures like stacks, queues, or 
+algorithms like sorting and searching is time-consuming and error prone.
+If you need to sort data, use STL sort().
+If you need a dynamic size array, use STL vector.
+In C++, STL can be divided into 2 parts. One is containers and the second is algorithms.
+Containers are the implementation of basic data structures like dynamic size array, stack, queue, etc. Containers are also divided into 3 parts:
+
+Simple Containers -->>
+pair: used for storing two values together.
+vector: used as a dynamic size array and provides various functions.
+forward_list: forward_list works as a single linked list.
+list: list works as a doubly linked list.
+
+Containers Adaptors -->> 
+These containers are built-in on top of simple containers. These containers basically use simple containers to provide specific functionalities.
+
+stack: stack allows insertion and deletion on front only.
+queue: queue allows insertion at one end and deletion at another end.
+priority_queue: priority_queue allows to insertion and deletion on a priority bases.
+=======================
+#include <iostream>
+using namespace std;
+#include <algorithm>
+
+
+int main() {
+    // Write C++ code here
+
+   int arr[] = {10, 15, 8, 20};
+    sort(arr,arr+4);
+    int n=size(arr);
+    cout<<n<<endl;
+    for(int i=0;i<n;i++)
+        {
+            cout<<arr[i]<<" ";
+        }
+
+    if(binary_search(arr,arr+4,8)) //std::binary_search checks if a value exists within a sorted range and returns a bool
+    {
+        cout<<"Present"<<endl;
+    }
+    else
+    {
+        {
+          cout<<"NOT  Present"<<endl;
+        }
+    }    
+}
+=====================
+#include <iostream>
+using namespace std;
+#include <vector>
+
+
+int main() {
+    // Write C++ code here
+
+   vector<int> v={10,20,30,40,50};
+    //C++ statement that declares and initializes a dynamic array (std::vector) named v containing five integers: 10, 20, 30, 40, 50.
+
+    vector<int>::iterator i=v.begin();
+    //In C++, vector<int>::iterator i = v.begin(); creates an iterator named i for an int vector and points it to the first element of vector v
+    cout<<(*i)<<endl;
+    i++;
+     cout<<(*i)<<endl;
+i=v.end();
+    i--;
+    
+     cout<<(*i)<<endl;
+    
+}
+
+===================
+#include <iostream>
+using namespace std;
+#include <vector>
+
+
+int main() {
+    // Write C++ code here
+
+   vector<int> v={10,20,30,40,50};
+    //C++ statement that declares and initializes a dynamic array (std::vector) named v containing five integers: 10, 20, 30, 40, 50.
+
+    vector<int>::iterator i=v.begin();
+    //In C++, vector<int>::iterator i = v.begin(); creates an iterator named i for an int vector and points it to the first element of vector v
+    i=next(i,2);
+    cout<<(*i)<<endl;
+    i++;
+     cout<<(*i)<<endl;
+i=v.end();
+    i--;
+    
+     cout<<(*i)<<endl;
+    i=prev(i);
+    
+     cout<<(*i)<<endl;
+}
+30
+40
+50
+40
+.============
+#include <iostream>
+using namespace std;
+#include <vector>
+
+
+int main() {
+    // Write C++ code here
+
+   vector<int> v={10,20,30,40,50,60,70,80,90};
+    //C++ statement that declares and initializes a dynamic array (std::vector) named v containing five integers: 10, 20, 30, 40, 50.
+
+    vector<int>::iterator i=v.begin();
+    //In C++, vector<int>::iterator i = v.begin(); creates an iterator named i for an int vector and points it to the first element of vector v
+    i=next(i,2);
+    cout<<(*i)<<endl;
+    i++;
+     cout<<(*i)<<endl;
+//i=v.end();
+    //i--;
+    
+     //cout<<(*i)<<endl;
+    i=prev(i);
+        
+     cout<<(*i)<<endl;
+
+   advance(i,3);
+
+     cout<<(*i)<<endl;
+}
