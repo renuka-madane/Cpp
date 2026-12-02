@@ -1,0 +1,55 @@
+#include <iostream>
+using namespace std;
+#include <utility>
+#include <bits/stdc++.h>
+
+int main() {
+    // Write C++ code here
+    vector<int> v;
+    v.push_back(155); // push_back function appends elements to the end of a vector:
+    v.push_back(185);
+    v.push_back(1565); //Each call to push_back increases the vector’s size dynamically. 
+    int n=size(v);
+    for(int i=0;i<n;i++)
+        {
+            cout<<v[i]<<endl;
+        }
+
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+//x is the copy of the vector element if you change the value of x then it does not reflect in the original vector. If you want to change value using range-based for loop then you use reference.
+    for(auto &x:v)
+        {
+            x=896;
+        }
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+
+    int n=3,x=45;
+
+    vector<int> v(n,x); //Creates a vector v of size 3 and fills all elements with 45
+
+    for(auto it=v.begin();it!=v.end();it++)
+        {
+            cout<<(*it)<<endl; //Uses an iterator to traverse the vector from v.begin() to v.end().
+            //Prints each element using *it.
+        }
+
+    for(auto it=v.rbegin();it!=v.rend;it++)
+        {
+             cout<<(*it)<<endl; //traverse a vector from end to begin
+        }
+}
+OUTPUT== 155
+185
+1565
+155
+185
+1565
+896
+896
+896
