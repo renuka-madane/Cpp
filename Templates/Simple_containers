@@ -1,0 +1,106 @@
+
+#include <iostream>
+using namespace std;
+#include <utility> //#include <utility> // Required for std::pair
+//pair<int, int> specifies the template class std::pair (defined in the <utility> header) configured to store two int values.
+int main() {
+    // Write C++ code here
+
+    pair<int,int> p1(10,20);   //p1 is the variable name of the pair object. //  // Initialize p1 with 10 and 20
+    pair<int,string> p2(55,"Renuka"); 
+
+    cout<<p1.first<<" "<<p1.second<<endl;  //// Access elements using .first and .second
+    cout<<p2.first<<" "<<p2.second<<endl;
+
+}
+=======================
+#include <iostream>
+using namespace std;
+#include <utility> //#include <utility> // Required for std::pair
+int main() {
+    // Write C++ code here
+
+    pair<int,int> p1(10,20);  //(10, 20) calls the parameterized constructor to set the first value to 10 and the second value to 20.
+    pair<int,string> p2(55,"Renuka");
+
+    cout<<p1.first<<" "<<p1.second<<endl; 
+    cout<<p2.first<<" "<<p2.second<<endl;
+
+     // Modify elements directly
+    p1.first = 30;
+    p1.second = 40;
+
+    cout<<p1.first<<" "<<p1.second<<endl; 
+    cout<<p2.first<<" "<<p2.second<<endl;
+    
+    return 0;
+}
+================
+10 20
+55 Renuka
+30 40
+55 Renuka
+========================
+#include <iostream>
+using namespace std;
+#include <utility> //#include <utility> // Required for std::pair
+int main() {
+    // Write C++ code here
+
+    pair<int,int> p1(10,20);  //(10, 20) calls the parameterized constructor to set the first value to 10 and the second value to 20.
+    pair<int,string> p2(55,"Renuka");
+
+    cout<<p1.first<<" "<<p1.second<<endl; 
+    cout<<p2.first<<" "<<p2.second<<endl;
+
+     // Modify elements directly
+    p1.first = 30;
+    p1.second = 40;
+
+    cout<<p1.first<<" "<<p1.second<<endl; 
+    cout<<p2.first<<" "<<p2.second<<endl;
+
+    pair<int,int> p3(55,48),p4(66,99);
+    
+    cout<<(p3==p4)<<(p3<p4)<<(p3>p4)<<(p3!=p4)<<endl;
+    return 0;
+}
+-===================10 20
+55 Renuka
+30 40
+55 Renuka
+0101
+=====================
+
+#include <bits/stdc++.h>
+#include <iostream>
+using namespace std;
+#include <utility>
+#include <string>
+
+
+void SortArr(int a[],char c[]){ //Function "sortChar" sorts characters based on corresponding integers.
+    int n=3;
+    pair<int,char> ca[n];  //Create a "pair<int, char>" array to keep integers and characters together.
+
+    for(int i=0;i<n;i++)
+    {
+        ca[n]={a[i],c[i]}; //Fill the pair array with {a[i], b[i]}.
+    }
+    sort(ca,ca+n); //Sort the pair array (sorted by integers by default).
+
+    for(int i=0;i<n;i++)
+        {
+            cout<<ca[i].second<<endl; //Print the characters from the sorted pair array.
+        }
+
+    
+};
+
+int main() {
+    // Write C++ code here
+int a[]={10,15,20};
+char c[]={'X','Y','Z'};
+SortArr(a,c);
+    
+}
