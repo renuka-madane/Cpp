@@ -183,7 +183,7 @@ int main() {
 #include <iostream>
 using namespace std;
 #include <vector>
-
+//void AddEle(vector<int> v) copies the vector. Any push_back() inside only changes the local copy, leaving the original vector untouched.
 void AddEle(const vector<int> &v)
 {
     v.push_back(69);
