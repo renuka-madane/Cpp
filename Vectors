@@ -53,3 +53,168 @@ OUTPUT== 155
 896
 896
 896
+=====================
+#include <iostream>
+using namespace std;
+#include <vector>
+
+
+
+int main() {
+    // Write C++ code here
+    vector<int> v{11,55,44,77,66};
+    v.pop_back(); //v.pop_back() is called, it removes the last element of the vector.
+
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+    cout<<v.front()<<endl;
+    cout<<v.back()<<endl;
+
+    v.insert(v.begin(),100);
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+    v.insert(v.end(),555);
+     for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+
+    v.insert(v.end(),2,963);
+
+     for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+
+    v.erase(v.begin());
+     v.resize(2); //we reduce size of the vector size to 2 then it lost (previous size - updated size) number of element.
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+
+    //v.erase(v.begin(),v.end()-2);//remove few elements of specific range
+     v.resize(5,100); //
+ for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+    vector<int> v2{1,5,8,96,66,5};
+    v.clear();  //delete all elements of the vector v using the clear() function
+    cout<<v.size()<<endl;
+    cout<<v.empty()<<endl; //check vector is empty or not using the empty() function.     
+}
+================
+#include <iostream>
+using namespace std;
+#include <vector>
+
+
+void AddEle(vector<int> v)
+{
+    v.push_back(69);
+    v.push_back(144);
+};
+
+
+int main() {
+    // Write C++ code here
+    vector<int> v{4,56,48,12};
+    AddEle(v);
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+}
+4
+56
+48
+12
+=============
+#include <iostream>
+using namespace std;
+#include <vector>
+
+void AddEle(vector<int> &v)
+{
+    v.push_back(69);
+    v.push_back(144);
+};
+
+int main() {
+    // Write C++ code here
+    vector<int> v{4,56,48,12};
+    AddEle(v);
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+}
+4
+56
+48
+12
+69
+144
+==============
+#include <iostream>
+using namespace std;
+#include <vector>
+
+void AddEle(const vector<int> &v)
+{
+   for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+};
+
+int main() {
+    // Write C++ code here
+    vector<int> v{4,56,48,12};
+    AddEle(v);
+    
+}
+================
+#include <iostream>
+using namespace std;
+#include <vector>
+
+void AddEle(const vector<int> &v)
+{
+    v.push_back(69);
+    v.push_back(144);
+};
+
+int main() {
+    // Write C++ code here
+    vector<int> v{4,56,48,12};
+    AddEle(v);
+    for(auto x:v)
+        {
+            cout<<x<<endl;
+        }
+}
+OUPUT--error: passing 'const std::vector<int>' as 'this' argument discards qualifiers [-fpermissive]
+   11 |     v.push_back(144);
+============
+#include <iostream>
+using namespace std;
+#include <vector>
+
+int main() {
+    // Write C++ code here
+    vector<int> v;
+    v.push_back(155);
+    v.push_back(15);
+    v.push_back(55);
+    v.push_back(96);
+
+    cout<<v.size()<<" "<<v.capacity();
+    
+    
+}
