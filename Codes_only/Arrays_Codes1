@@ -78,3 +78,35 @@ int main() {
     }
     
 }
+===============
+ Given an array of integers and a number K, the task is to find a list of numbers that are smaller than the number K.
+#include <iostream>
+using namespace std;
+#include <vector>
+
+vector<int> GetSmaller(vector<int> arr,int n,int k)
+{
+    vector<int> result;
+    
+    for(auto val:arr)
+        {
+            if(val<k)
+            {
+                result.push_back(val);
+            }
+        }
+    return result;
+    
+};
+int main() {
+    // Write C++ code here
+   vector<int> arr{10, 5, 30, 40, 20,6,91};
+    int n=size(arr);
+    cout<<n<<endl;
+    vector<int> v=GetSmaller(arr,n,35);
+
+    for(auto val:v){
+        cout<<val<<" "<<endl;
+    }
+    
+}
