@@ -1,0 +1,73 @@
+#include <iostream>
+#include <forward_list>
+using namespace std;
+
+
+int main() {
+    // Write C++ code here
+    forward_list<int> result={10, 15, 20};
+    result.push_front(34);
+    result.push_front(21);
+    //result.pop_front();
+
+    for(int val:result)
+        {
+            cout<<val<<" "<<endl;
+        }
+
+    forward_list<int> l2;
+
+    l2.assign({10, 20, 30, 10});
+    l2.remove(10);
+
+        for(auto it=l2.begin();it !=l2.end(); it++)
+        {
+            cout<<(*it)<<" "<<endl;
+        
+        }
+
+    forward_list<int> l3;
+    l3.assign(l2.begin(),l2.end());
+    for(auto it=l3.begin();it !=l3.end();it++)
+        {
+            cout<<(*it)<<endl;
+        }
+
+    forward_list<int> l4;
+    l4.assign(3,457);
+
+    for(auto it=l4.begin();it != l4.end() ; it++)
+        {
+            cout<<(*it)<<endl;
+        }
+
+    forward_list<int> l5={15, 20, 30};
+    auto it=l5.insert_after(l5.begin(),55);
+    it=l5.insert_after(it,{2,3,5});
+    it=l5.emplace_after(it,86);
+    it=l5.erase_after(it,l5.end());
+
+    for(auto val1:l5)
+        {
+            cout<<val1<<" "<<endl;
+        }
+    
+}
+================21 
+34 
+10 
+15 
+20 
+20 
+30 
+20
+30
+457
+457
+457
+15 
+55 
+2 
+3 
+5 
+86
