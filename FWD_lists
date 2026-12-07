@@ -39,3 +39,131 @@ int main() {
         }
     
 }
+================
+#include <iostream>
+#include <forward_list>
+#include <utility>
+using namespace std;
+
+int main() {
+    // Write C++ code here
+    //insert(after(it,n));
+
+    forward_list<int> l1= {15, 20, 30};
+    auto it=l1.insert_after(l1.begin(),10);
+
+    for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+
+    it=l1.insert_after(it,{7,88,77});
+
+    it=l1.emplace_after(it,66);
+    cout<<endl;
+     for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+
+    it=l1.erase_after(it);
+      cout<<endl;
+     for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+
+    l1.erase_after(it,l1.end());
+    cout<<endl;
+     for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+
+    l1.reverse();
+    cout<<endl;
+     for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+    l1.clear();
+     cout<<endl;
+     for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+    if(l1.empty())
+    {
+        cout<<"Empty";
+    }
+
+    forward_list<int> l2={7,99,456,11,5};
+    forward_list<int> l3={7,97,45,14,51};
+    l2.sort();
+    l3.sort();
+     cout<<endl;
+     for(auto val:l2)
+        {
+            cout<<val<<" ";
+        }
+ cout<<endl;
+     for(auto val:l3)
+        {
+            cout<<val<<" ";
+        }
+    l2.merge(l3);
+     cout<<endl;
+     for(auto val:l2)
+        {
+            cout<<val<<" ";
+        }
+    
+}
+============OUTPUT
+15 10 20 30 
+15 10 7 88 77 66 20 30 
+15 10 7 88 77 66 30 
+15 10 7 88 77 66 30 
+30 66 77 88 7 10 15 
+Empty
+5 7 11 99 456 
+7 14 45 51 97 
+5 7 7 11 14 45 51 97 99 456 
+=====================================
+#include <iostream>
+#include <list>
+#include <utility>
+using namespace std;
+
+int main() {
+    // Write C++ code here
+    //insert(after(it,n));
+
+    list<int> l1={4,89,23};
+   auto it=l1.insert(l1.begin(),15);
+
+    for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+    it++;
+    cout<<endl;
+    l1.insert(it,{2,7,8,9});
+    for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+
+    l1.insert(it,3,45);
+     cout<<endl;
+    for(auto val:l1)
+        {
+            cout<<val<<" ";
+        }
+
+     cout<<endl;
+    cout<<l1.front()<<" "<<l1.back()<<" "<<l1.size()<<endl;  
+    
+}
+ 8 9 45 45 45 4 89 23 
+15 23 11
