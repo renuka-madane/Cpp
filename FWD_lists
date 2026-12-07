@@ -1,73 +1,41 @@
 #include <iostream>
 #include <forward_list>
+#include <utility>
 using namespace std;
-
 
 int main() {
     // Write C++ code here
-    forward_list<int> result={10, 15, 20};
-    result.push_front(34);
-    result.push_front(21);
-    //result.pop_front();
-
-    for(int val:result)
+    forward_list<int> list={10, 15,20};
+    list.push_front(5); //insert more elements in the front of the forward list using the push_front() function
+    list.push_front(78);
+    for(auto val:list)
         {
-            cout<<val<<" "<<endl;
+            cout<<val<<" ";
+        }
+    list.pop_front(); //remove elements from the front using the pop_front function.
+    cout<<endl;
+     for(auto val:list)
+        {
+            cout<<val<<" ";
+        }
+     cout<<endl;
+
+    list.assign({7,5,8,9,8,8,8,8});
+    for(auto val:list)
+        {
+            cout<<val<<" ";
+        }
+     cout<<endl;
+    list.remove(8);
+    for(auto val:list)
+        {
+            cout<<val<<" ";
         }
 
-    forward_list<int> l2;
-
-    l2.assign({10, 20, 30, 10});
-    l2.remove(10);
-
-        for(auto it=l2.begin();it !=l2.end(); it++)
+    list.assign(4,88);
+    for(auto val:list)
         {
-            cout<<(*it)<<" "<<endl;
-        
-        }
-
-    forward_list<int> l3;
-    l3.assign(l2.begin(),l2.end());
-    for(auto it=l3.begin();it !=l3.end();it++)
-        {
-            cout<<(*it)<<endl;
-        }
-
-    forward_list<int> l4;
-    l4.assign(3,457);
-
-    for(auto it=l4.begin();it != l4.end() ; it++)
-        {
-            cout<<(*it)<<endl;
-        }
-
-    forward_list<int> l5={15, 20, 30};
-    auto it=l5.insert_after(l5.begin(),55);
-    it=l5.insert_after(it,{2,3,5});
-    it=l5.emplace_after(it,86);
-    it=l5.erase_after(it,l5.end());
-
-    for(auto val1:l5)
-        {
-            cout<<val1<<" "<<endl;
+            cout<<val<<" ";
         }
     
 }
-================21 
-34 
-10 
-15 
-20 
-20 
-30 
-20
-30
-457
-457
-457
-15 
-55 
-2 
-3 
-5 
-86
