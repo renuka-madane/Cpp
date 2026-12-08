@@ -1,0 +1,43 @@
+===============DEQUE
+#include <bits/stdc++.h>
+#include <iostream>
+#include <deque>
+#include <vector>
+using namespace std;
+
+
+
+int main() {
+   deque<int> dq= {10, 20, 30};
+    dq.push_front(44);
+    dq.push_back(88);
+    cout<<dq.front()<<" "<<dq.back()<<" ";
+cout<<endl;
+    for(auto val:dq)
+        {
+            cout<<val<<" ";
+        }
+auto it=dq.begin();
+
+    dq.insert(it,86);
+cout<<endl;
+    for(auto it=dq.begin();it!=dq.end();it++)
+        {
+            cout<<(*it)<<" ";
+        }
+cout<<endl;
+    dq.pop_front();
+cout<<endl;
+    for(auto it=dq.begin();it!=dq.end();it++)
+        {
+            cout<<(*it)<<" ";
+        }
+    cout<<endl;
+    cout<<dq.size();
+    cout<<endl;
+ }
+===========44 88 
+44 10 20 30 88 
+86 44 10 20 30 88 
+
+44 10 20 30 88 
