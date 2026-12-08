@@ -43,3 +43,46 @@ int main() {
      replace(45,seq);
      print();
  }
+------------CODE 2
+#include <bits/stdc++.h>
+#include <iostream>
+#include <deque>
+#include <vector>
+using namespace std;
+deque<int> dq;
+
+void insertMin(int num){
+    dq.push_front(num);
+} ;
+
+void insertMax(int num){
+    dq.push_back(num);
+}; 
+
+int getMin(){
+
+    return dq.front();
+};
+int getMax(){
+
+    return dq.back();
+};
+
+int main() {
+   insertMin(45);
+    insertMin(63);
+    insertMax(13);
+    insertMin(3);
+    insertMax(15);
+    insertMin(2);
+    for(auto val:dq){
+        cout<<val<<" ";
+    }
+
+    cout<<endl;
+    cout<<getMin()<<" "<<endl;
+     cout<<getMax()<<endl;
+ }
+--2 3 63 45 13 15 
+2 
+15
