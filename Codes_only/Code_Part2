@@ -86,3 +86,31 @@ int main() {
 --2 3 63 45 13 15 
 2 
 15
+---------------------------CODE 3
+#include <bits/stdc++.h>
+#include <iostream>
+using namespace std;
+
+
+void printArr(int arr[],int n,int k){
+    for(int i=0;i<(n-k+1);i++)
+        {
+        int maxNum=arr[i];
+            for(int j=i+1;j<(i+k);j++)
+                {
+                    maxNum=max(arr[j],maxNum);
+                    
+                }
+            cout<<maxNum<<" ";
+            
+        }   
+};
+int main() {
+    // Write C++ code here
+
+    int arr[]= {10, 8, 5, 12, 15, 7, 6};
+    int k=3;
+    printArr(arr,7,k);
+    
+}
+OUTPUT== 10 12 15 15 15 
